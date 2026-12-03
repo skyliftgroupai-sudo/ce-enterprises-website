@@ -153,7 +153,9 @@ REVIEWS = [
 
 FAQS = [
  ("What services does C.E. Enterprises offer?","Roofing and siding, home additions, custom home building, kitchen remodeling, bathroom remodeling and full house renovations — for residential and commercial properties."),
- ("What areas do you serve?","We're based at 2065 S Kitley Ave in Indianapolis and serve roughly a 40-mile radius, including Indianapolis, Greenwood, Westfield, Noblesville and Avon."),
+ ("What areas do you serve?","We're based at 2065 S Kitley Ave in Indianapolis and serve roughly a 40-mile radius, including Indianapolis, Greenwood, Westfield, Noblesville, Avon, Beech Grove and Zionsville."),
+ ("Which local contractors offer free estimates near me?","C.E. Enterprises offers free estimates on roofing, siding, storm and hail damage, home additions and remodeling for homes and businesses within about 40 miles of Indianapolis. Call (317) 402-9681 or send the form on this page."),
+ ("How do I choose the best roofing company in Indianapolis?","Look for a local address you can visit, strong recent reviews, and a written contract that includes everything Indiana Code 24-5-11-10 requires: a description of the work, start and finish dates, price and the contractor's contact details. Avoid anyone who offers to pay your insurance deductible, which Indiana law prohibits. C.E. Enterprises is based in Indianapolis, BBB Accredited since 2019 and rated 4.8 stars on Google."),
  ("Do you handle storm damage and emergency roof repairs?","Yes. Call (317) 402-9681. We secure the roof first, then document the damage so you have photos and a written scope for your insurance conversation."),
  ("Who will I be working with?","C.E. Enterprises is owner-operated. Owner Chris Epple is involved in your project from the estimate to the final walkthrough."),
  ("Are you BBB accredited?","Yes — C.E. Enterprises has been BBB Accredited since December 2019."),
@@ -417,6 +419,7 @@ def build_kw(p):
     links = " · ".join(f'<a href="/roofing-contractor-{c["slug"]}-in/">{c["name"]}</a>' for c in CITIES)
     related = "".join(f'<li><a href="/{q["slug"]}/">{q["nav"]}</a></li>' for q in PAGES if q["slug"]!=p["slug"])
     faq, fsch = faq_html(p["faqs"])
+    ans = f'<section class="sec"><div class="wrap narrow post"><div class="answer"><b>Short answer</b><p>{p["answer"]}</p></div></div></section>' if p.get("answer") else ""
     svc_schema = {"@context":"https://schema.org","@type":"Service","serviceType":p["nav"],"name":p["h1"],
                   "provider":{"@type":"RoofingContractor","name":BIZ["name"],"telephone":BIZ["tel"],"address":{"@type":"PostalAddress","streetAddress":BIZ["street"],"addressLocality":BIZ["city"],"addressRegion":BIZ["state"],"postalCode":BIZ["zip"]}},
                   "areaServed":[f'{c["name"]}, IN' for c in CITIES]}
@@ -425,7 +428,7 @@ def build_kw(p):
 <section class="phero" style="--bg:url('{img(p["photo"],1800)}')"><div class="wrap"><p class="crumb"><a href="/">Home</a> / {p["nav"]}</p><h1>{e(p["h1"])}</h1><p class="lead">{e(p["intro"])}</p>
 <div class="hero-cta"><a class="btn btn-gold btn-lg" href="tel:{BIZ["tel"]}">Call {BIZ["phone"]}</a><a class="btn btn-ghost btn-lg" href="#quote">Free Estimate</a></div>
 <ul class="trust"><li>★ 4.8 Google rating</li><li>BBB Accredited since 2019</li><li>Residential &amp; Commercial</li></ul></div></section>
-<section class="sec"><div class="wrap kwgrid">{secs}</div></section>
+{ans}<section class="sec"><div class="wrap kwgrid">{secs}</div></section>
 {rc}
 {reviews_html()}
 <section class="sec"><div class="wrap two"><div><h2>{e(p["nav"])} Near You</h2><p>C.E. Enterprises provides {e(p["nav"].lower())} in {links} and the surrounding area — about a 40-mile radius from our shop at {BIZ["street"]}, Indianapolis.</p>
