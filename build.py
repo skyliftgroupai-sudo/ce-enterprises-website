@@ -51,8 +51,14 @@ P = {  # real photos from the Google Business Profile (owner uploads)
  "bath_white": "ANWiy9QHUECSa_oQW5V-6op6ZM53ymcFR84ZFjUprwrSqUAwRHpuID22hNYNqzhsCue0gfvETCPbRCTvu19JQ5RoWjTSR3mGo3fllbJhw1dFr_hHp9s9C_XBgvXR71ysZihOQuw16QF6SRlZG_o",
  "framing": "ANWiy9Tccfz2g9dzfWmS2QrNgeDl3EBVvVlTW_LPrGl8jn3gojBKikE-rcJvBJWipTQYutFafTsl6I4Ya5hRV0kcNknWa15oDjSwjSB5S0VKJFin9LG_VAl52BGBZELKaF9w7o0PA0e6Ow",
 }
-def img(k, w=1400): return f"/p/{k}-{w}.jpg"
-def imgabs(k, w=1200): return f"{G}{P[k]}=w{w}"
+PHOTO_FILE = {  # self-hosted copies of the Google Business Profile photos (photos/ folder)
+ "showroom":"showroom","kitchen1":"kitchen-white","bath_vanity":"bath-double-vanity","bath_tub_window":"bath-tub-window",
+ "shower_dark":"shower-dark-tile","tub_free":"tub-freestanding","exterior_patio":"exterior-patio","reno_progress":"renovation-progress",
+ "new_build":"home-exterior-deck","shower_glass":"shower-glass-led","roof_cedar":"roofers-on-roof","addition_wrap":"exterior-deck-ramp",
+ "kitchen2":"kitchen-island","bath_wood":"bath-dark-wall","roof_slate":"roofers-on-roof","bath_lit":"bath-tall-windows",
+ "bath_marble":"walk-in-closet","bath_white":"bath-tub-window","framing":"renovation-progress"}
+def img(k, w=1400): return f"/photos/{PHOTO_FILE[k]}.jpg"
+def imgabs(k, w=1200): return f"{DOMAIN}/photos/{PHOTO_FILE[k]}.jpg"
 e = html.escape
 
 CITIES = [
@@ -324,7 +330,7 @@ def faq_html(faqs):
 def build_home():
     spec = ["Roofing & Siding","Home Additions","Custom Homes","Kitchen Remodeling","Bathroom Remodeling","Full House Renovation"]
     cards = "".join(f'''<a class="card" href="/{s["slug"]}/"><img src="{img(s["photo"],800)}" alt="{e(s["nav"])} by C.E. Enterprises in Indianapolis" loading="lazy"><div><h3>{s["nav"]}</h3><p>{e(s["intro"][:120].rsplit(" ",1)[0])}…</p><span>Learn more →</span></div></a>''' for s in SERVICES)
-    gal_keys = ["exterior_patio","kitchen1","shower_glass","roof_slate","bath_wood","new_build","kitchen2","tub_free","roof_cedar","bath_lit","reno_progress","shower_dark"]
+    gal_keys = ["exterior_patio","kitchen1","shower_glass","roof_slate","bath_wood","new_build","kitchen2","tub_free","bath_vanity","bath_lit","reno_progress","shower_dark"]
     gal = "".join(f'<img src="{img(k,700)}" alt="C.E. Enterprises project photo" loading="lazy">' for k in gal_keys)
     areas = "".join(f'<a href="/roofing-contractor-{c["slug"]}-in/" class="area"><b>{c["name"]}, IN</b><span>Roofing · Siding · Remodeling</span></a>' for c in CITIES)
     faq, fsch = faq_html(FAQS)
@@ -350,13 +356,13 @@ def build_home():
  <p class="eyebrow">Room additions</p><h2>Home Additions Built From the Ground Up</h2>
  <p>Need more room without moving? We frame, roof, side and finish room additions, primary suites and garage additions so they match your existing home. Roofing is our core trade — so the tie-in between the old roof and the new one, where most additions leak, is done right.</p>
  <a class="btn btn-green" href="/home-additions/">Home Addition Services</a></div>
- <div><img class="tall" src="{img("addition_wrap",1000)}" alt="Home addition under construction with house wrap" loading="lazy"></div></div>
- <div class="wrap"><figure class="wide-photo"><img src="{img("framing",1600)}" alt="Room addition framing by C.E. Enterprises in Indianapolis" loading="lazy"><figcaption>A C.E. Enterprises room addition in the framing stage.</figcaption></figure></div></section>
+ <div><img class="tall" src="{img("addition_wrap",1000)}" alt="Exterior deck and ramp built by C.E. Enterprises" loading="lazy"></div></div>
+ <div class="wrap"><figure class="wide-photo"><img src="{img("framing",1600)}" alt="Home renovation in progress by C.E. Enterprises in Indianapolis" loading="lazy"><figcaption>A C.E. Enterprises renovation in progress.</figcaption></figure></div></section>
 <section class="sec alt" id="work"><div class="wrap"><p class="eyebrow">Real projects</p><h2>Our Work</h2><p class="center sub">Every photo here is a C.E. Enterprises job, straight from our Google Business Profile.</p><div class="gallery">{gal}</div></div></section>
 {reviews_html()}
 <section class="sec" id="guides"><div class="wrap"><p class="eyebrow">Homeowner guides</p><h2>Answers Before You Call</h2><div class="cards">
 <a class="card" href="/blog/storm-hail-damage-roof-repair-indianapolis/"><img src="{img("roof_slate",800)}" alt="Hail damage roof repair in Indianapolis" loading="lazy"><div><h3>Hail Damage Roof Repair</h3><p>What hail damage looks like, the first 24 hours and your Indiana insurance rights.</p><span>Read the guide →</span></div></a>
-<a class="card" href="/blog/room-additions-indianapolis-costs-types-permits/"><img src="{img("framing",800)}" alt="Room addition framing in Indianapolis" loading="lazy"><div><h3>Room Additions</h3><p>Indianapolis costs by type, permits, timeline and the roof tie-in.</p><span>Read the guide →</span></div></a>
+<a class="card" href="/blog/room-additions-indianapolis-costs-types-permits/"><img src="{img("framing",800)}" alt="Home addition and renovation work in Indianapolis" loading="lazy"><div><h3>Room Additions</h3><p>Indianapolis costs by type, permits, timeline and the roof tie-in.</p><span>Read the guide →</span></div></a>
 <a class="card" href="/blog/how-to-hire-general-contractor-indianapolis/"><img src="{img("new_build",800)}" alt="General contractor project in Indianapolis" loading="lazy"><div><h3>Hiring a General Contractor</h3><p>Questions to ask, red flags and what Indiana contracts must include.</p><span>Read the guide →</span></div></a>
 <a class="card" href="/blog/kitchen-remodeling-indianapolis-cost-timeline/"><img src="{img("kitchen1",800)}" alt="Kitchen remodel in Indianapolis" loading="lazy"><div><h3>Kitchen Remodeling</h3><p>Costs, what adds the most value and how the process works.</p><span>Read the guide →</span></div></a>
 </div><p class="center"><a class="btn btn-outline" href="/blog/">All guides</a></p></div></section>
@@ -385,7 +391,7 @@ def build_service(s):
     links = " · ".join(f'<a href="/roofing-contractor-{c["slug"]}-in/">{c["name"]}</a>' for c in CITIES)
     extra = ""
     if s["slug"] == "home-additions":
-        extra = f'<figure class="wide-photo"><img src="{img("framing",1600)}" alt="Room addition framing in Indianapolis" loading="lazy"><figcaption>Room addition framing by C.E. Enterprises.</figcaption></figure>'
+        extra = f'<figure class="wide-photo"><img src="{img("framing",1600)}" alt="Renovation in progress in Indianapolis" loading="lazy"><figcaption>Interior work in progress by C.E. Enterprises.</figcaption></figure>'
     pics = {"roofing":["roof_cedar","roof_slate","exterior_patio"],"siding":["new_build","addition_wrap","exterior_patio"],
             "home-additions":["addition_wrap","framing","new_build"],"custom-home-builder":["new_build","framing","kitchen2"],
             "kitchen-remodeling":["kitchen1","kitchen2","showroom"],"bathroom-remodeling":["shower_glass","tub_free","bath_wood","bath_lit","bath_marble","bath_white"],
@@ -554,6 +560,7 @@ def build_thanks():
 def main():
     if os.path.exists("public"): shutil.rmtree("public")
     os.makedirs("public/img"); open("public/img/logo.png","wb").write(__import__("base64").b64decode(LOGO_B64)); shutil.copy("style.css","public/style.css")
+    if os.path.isdir("photos"): shutil.copytree("photos","public/photos")
     build_home()
     for s in SERVICES: build_service(s)
     for c in CITIES: build_city(c)
