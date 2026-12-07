@@ -56,7 +56,13 @@ PHOTO_FILE = {  # self-hosted copies of the Google Business Profile photos (phot
  "shower_dark":"shower-dark-tile","tub_free":"tub-freestanding","exterior_patio":"exterior-patio","reno_progress":"renovation-progress",
  "new_build":"home-exterior-deck","shower_glass":"shower-glass-led","roof_cedar":"roofers-on-roof","addition_wrap":"exterior-deck-ramp",
  "kitchen2":"kitchen-island","bath_wood":"bath-dark-wall","roof_slate":"roofers-on-roof","bath_lit":"bath-tall-windows",
- "bath_marble":"walk-in-closet","bath_white":"bath-tub-window","framing":"renovation-progress"}
+ "bath_marble":"walk-in-closet","bath_white":"bath-tub-window","framing":"addition-framing"}
+PHOTO_FILE.update({"addition_wrap":"addition-sheathing",  # Chris's own job photos
+ "siding_gray":"siding-gray-install","siding_wrap":"siding-replacement-housewrap","siding_crew":"siding-housewrap-crew",
+ "siding_ladders":"siding-install-ladders","siding_porch":"siding-porch-housewrap",
+ "add_before":"addition-before","add_before2":"addition-before-2","add_sheath2":"addition-sheathing-2",
+ "add_done":"addition-finished","add_done2":"addition-finished-2","add_int":"addition-interior","add_int2":"addition-interior-2",
+ "deck":"deck-restored","deck2":"deck-restored-2","deck_stain":"deck-staining","deck3":"deck-restored-3","deck_steps":"deck-steps","deck4":"deck-restored-4"})
 def img(k, w=1400): return f"/photos/{PHOTO_FILE[k]}.jpg"
 def imgabs(k, w=1200): return f"{DOMAIN}/photos/{PHOTO_FILE[k]}.jpg"
 e = html.escape
@@ -92,7 +98,7 @@ SERVICES = [
           ("Rubber (EPDM) & Flat Roofs","Rubber roof repair and replacement for low-slope and flat roofs on additions, porches and commercial buildings."),
           ("Tile & Specialty Roofs","Tile, slate, cedar and specialty roofing — including copper and detail work on historic homes.")],
  },
- {"slug":"siding","nav":"Siding","h1":"Siding Company & Siding Installation in Indianapolis","kw":"siding contractor","photo":"new_build",
+ {"slug":"siding","nav":"Siding","h1":"Siding Company & Siding Installation in Indianapolis","kw":"siding contractor","photo":"siding_gray",
   "title":"Siding Company & Siding Installation Indianapolis IN | C.E. Enterprises",
   "desc":"Siding installation, replacement and repair in Indianapolis and surrounding cities. Residential & commercial. Owner-operated. Call (317) 402-9681 for a free estimate.",
   "intro":"New siding protects the house and changes how it looks from the street. We install and replace siding on homes, additions and commercial buildings, and we pair it with roofing so the whole exterior is weather-tight at once.",
@@ -101,7 +107,7 @@ SERVICES = [
           ("Siding Repair","Replacing damaged panels and trim after storms, impact or moisture problems."),
           ("Roofing + Siding Packages","One crew, one schedule, one point of contact for the full exterior — the work our name is built on.")],
  },
- {"slug":"home-additions","nav":"Home Additions","h1":"Home Additions & Room Additions in Indianapolis","kw":"home additions","photo":"addition_wrap",
+ {"slug":"home-additions","nav":"Home Additions","h1":"Home Additions & Room Additions in Indianapolis","kw":"home additions","photo":"add_done2",
   "title":"Home Additions Indianapolis IN | Room Addition Contractor | C.E. Enterprises",
   "desc":"Room additions, second stories, bump-outs and garage additions in Indianapolis, Greenwood, Westfield, Noblesville & Avon. Framing to roof to finish. Call (317) 402-9681.",
   "intro":"Need more space without moving? We build room additions from the footings up — framing, roofing, siding and interior finish — so the new space ties into your existing home inside and out. Because roofing and siding are our core trades, the roof line and exterior match the original house.",
@@ -330,7 +336,7 @@ def faq_html(faqs):
 def build_home():
     spec = ["Roofing & Siding","Home Additions","Custom Homes","Kitchen Remodeling","Bathroom Remodeling","Full House Renovation"]
     cards = "".join(f'''<a class="card" href="/{s["slug"]}/"><img src="{img(s["photo"],800)}" alt="{e(s["nav"])} by C.E. Enterprises in Indianapolis" loading="lazy"><div><h3>{s["nav"]}</h3><p>{e(s["intro"][:120].rsplit(" ",1)[0])}…</p><span>Learn more →</span></div></a>''' for s in SERVICES)
-    gal_keys = ["exterior_patio","kitchen1","shower_glass","roof_slate","bath_wood","new_build","kitchen2","tub_free","bath_vanity","bath_lit","reno_progress","shower_dark"]
+    gal_keys = ["exterior_patio","kitchen1","shower_glass","roof_slate","bath_wood","add_done","kitchen2","tub_free","siding_gray","bath_lit","deck","add_int"]
     gal = "".join(f'<img src="{img(k,700)}" alt="C.E. Enterprises project photo" loading="lazy">' for k in gal_keys)
     areas = "".join(f'<a href="/roofing-contractor-{c["slug"]}-in/" class="area"><b>{c["name"]}, IN</b><span>Roofing · Siding · Remodeling</span></a>' for c in CITIES)
     faq, fsch = faq_html(FAQS)
@@ -356,13 +362,13 @@ def build_home():
  <p class="eyebrow">Room additions</p><h2>Home Additions Built From the Ground Up</h2>
  <p>Need more room without moving? We frame, roof, side and finish room additions, primary suites and garage additions so they match your existing home. Roofing is our core trade — so the tie-in between the old roof and the new one, where most additions leak, is done right.</p>
  <a class="btn btn-green" href="/home-additions/">Home Addition Services</a></div>
- <div><img class="tall" src="{img("addition_wrap",1000)}" alt="Exterior deck and ramp built by C.E. Enterprises" loading="lazy"></div></div>
- <div class="wrap"><figure class="wide-photo"><img src="{img("framing",1600)}" alt="Home renovation in progress by C.E. Enterprises in Indianapolis" loading="lazy"><figcaption>A C.E. Enterprises renovation in progress.</figcaption></figure></div></section>
+ <div><img class="tall" src="{img("addition_wrap",1000)}" alt="Room addition sheathed and dried in by C.E. Enterprises" loading="lazy"></div></div>
+ <div class="wrap"><figure class="wide-photo"><img src="{img("framing",1600)}" alt="Room addition framing by C.E. Enterprises in Indianapolis" loading="lazy"><figcaption>A C.E. Enterprises room addition in the framing stage.</figcaption></figure></div></section>
 <section class="sec alt" id="work"><div class="wrap"><p class="eyebrow">Real projects</p><h2>Our Work</h2><p class="center sub">Every photo here is a C.E. Enterprises job, straight from our Google Business Profile.</p><div class="gallery">{gal}</div></div></section>
 {reviews_html()}
 <section class="sec" id="guides"><div class="wrap"><p class="eyebrow">Homeowner guides</p><h2>Answers Before You Call</h2><div class="cards">
 <a class="card" href="/blog/storm-hail-damage-roof-repair-indianapolis/"><img src="{img("roof_slate",800)}" alt="Hail damage roof repair in Indianapolis" loading="lazy"><div><h3>Hail Damage Roof Repair</h3><p>What hail damage looks like, the first 24 hours and your Indiana insurance rights.</p><span>Read the guide →</span></div></a>
-<a class="card" href="/blog/room-additions-indianapolis-costs-types-permits/"><img src="{img("framing",800)}" alt="Home addition and renovation work in Indianapolis" loading="lazy"><div><h3>Room Additions</h3><p>Indianapolis costs by type, permits, timeline and the roof tie-in.</p><span>Read the guide →</span></div></a>
+<a class="card" href="/blog/room-additions-indianapolis-costs-types-permits/"><img src="{img("framing",800)}" alt="Room addition framing in Indianapolis" loading="lazy"><div><h3>Room Additions</h3><p>Indianapolis costs by type, permits, timeline and the roof tie-in.</p><span>Read the guide →</span></div></a>
 <a class="card" href="/blog/how-to-hire-general-contractor-indianapolis/"><img src="{img("new_build",800)}" alt="General contractor project in Indianapolis" loading="lazy"><div><h3>Hiring a General Contractor</h3><p>Questions to ask, red flags and what Indiana contracts must include.</p><span>Read the guide →</span></div></a>
 <a class="card" href="/blog/kitchen-remodeling-indianapolis-cost-timeline/"><img src="{img("kitchen1",800)}" alt="Kitchen remodel in Indianapolis" loading="lazy"><div><h3>Kitchen Remodeling</h3><p>Costs, what adds the most value and how the process works.</p><span>Read the guide →</span></div></a>
 </div><p class="center"><a class="btn btn-outline" href="/blog/">All guides</a></p></div></section>
@@ -391,12 +397,18 @@ def build_service(s):
     links = " · ".join(f'<a href="/roofing-contractor-{c["slug"]}-in/">{c["name"]}</a>' for c in CITIES)
     extra = ""
     if s["slug"] == "home-additions":
-        extra = f'<figure class="wide-photo"><img src="{img("framing",1600)}" alt="Renovation in progress in Indianapolis" loading="lazy"><figcaption>Interior work in progress by C.E. Enterprises.</figcaption></figure>'
-    pics = {"roofing":["roof_cedar","roof_slate","exterior_patio"],"siding":["new_build","addition_wrap","exterior_patio"],
-            "home-additions":["addition_wrap","framing","new_build"],"custom-home-builder":["new_build","framing","kitchen2"],
+        extra = f'''<h3 style="margin-top:2rem">Before &amp; after: a room addition in Indianapolis</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<figure style="margin:0"><img src="{img("add_before2")}" alt="Old enclosed porch before a room addition by C.E. Enterprises" loading="lazy" style="width:100%;border-radius:10px"><figcaption>Before: worn porch enclosure</figcaption></figure>
+<figure style="margin:0"><img src="{img("framing")}" alt="Room addition framing by C.E. Enterprises in Indianapolis" loading="lazy" style="width:100%;border-radius:10px"><figcaption>Framing on a new deck</figcaption></figure>
+<figure style="margin:0"><img src="{img("add_sheath2")}" alt="Room addition sheathed with new roof tie-in" loading="lazy" style="width:100%;border-radius:10px"><figcaption>Sheathed, with the roof tied in</figcaption></figure>
+<figure style="margin:0"><img src="{img("add_done")}" alt="Finished room addition with deck by C.E. Enterprises" loading="lazy" style="width:100%;border-radius:10px"><figcaption>After: finished addition and deck</figcaption></figure>
+</div>'''
+    pics = {"roofing":["roof_cedar","roof_slate","exterior_patio"],"siding":["siding_gray","siding_wrap","siding_crew","siding_porch","siding_ladders","add_done"],
+            "home-additions":["add_before","framing","addition_wrap","add_done","add_int","add_int2"],"custom-home-builder":["new_build","framing","kitchen2"],
             "kitchen-remodeling":["kitchen1","kitchen2","showroom"],"bathroom-remodeling":["shower_glass","tub_free","bath_wood","bath_lit","bath_marble","bath_white"],
-            "full-home-renovation":["showroom","reno_progress","kitchen2"]}[s["slug"]]
-    gal = "".join(f'<img src="{img(k,700)}" alt="{e(s["nav"])} project by C.E. Enterprises" loading="lazy">' for k in pics)
+            "full-home-renovation":["showroom","reno_progress","kitchen2","deck","deck_stain","deck3"]}[s["slug"]]
+    gal = "".join(f'<img src="{img(k,700)}" alt="{e(s["nav"])} project by C.E. Enterprises in Indianapolis, IN — {PHOTO_FILE[k].replace("-"," ")}" loading="lazy">' for k in pics)
     faqs = [(f"Do you offer {s['nav'].lower()} for commercial properties?","Yes. We work on both residential and commercial properties across the Indianapolis metro."),
             (f"Where do you offer {s['nav'].lower()}?","Indianapolis, Greenwood, Westfield, Noblesville, Avon and communities within about 40 miles of our Indianapolis shop."),
             ("How do I get a price?",f"Call {BIZ['phone']} or use the estimate form. Estimates are free.")]
